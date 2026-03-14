@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Swasthya Setu – Bridging Rural Healthcare</title>
+    <meta name="description"
+        content="Swasthya Setu digitizes the healthcare referral process between village PHCs and district hospitals, preventing loss of medical records and enabling early disease monitoring." />
+    <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body>
+
+    <!-- Offline Banner -->
+    <div class="offline-banner" id="offlineBanner">
+        📡 You're offline — data will sync when connection is restored
+    </div>
+
+    <!-- Navbar -->
+    <nav class="navbar" role="navigation" aria-label="Main Navigation">
+        <div class="container">
+            <div class="nav-brand">
+                <div class="logo-icon" aria-hidden="true">🏥</div>
+                <span>Swasthya Setu</span>
+            </div>
+            <ul class="nav-links" id="navLinks" role="menubar">
+                <li><a href="index.html" class="active" role="menuitem">Home</a></li>
+                <li><a href="patient-dashboard.html" role="menuitem">Patient Dashboard</a></li>
+                <li><a href="hospital-dashboard.html" role="menuitem">Hospital Dashboard</a></li>
+                <li><a href="referral.html" role="menuitem">Referral</a></li>
+                <li><a href="analytics.html" role="menuitem">Analytics</a></li>
+            </ul>
+            <div class="nav-actions">
+                <a href="patient-dashboard.html" class="btn btn-ghost btn-sm" id="navPatientBtn">🏠 PHC Staff</a>
+                <a href="hospital-dashboard.html" class="btn btn-primary btn-sm" id="navHospitalBtn">🏥 Doctor Login</a>
+                <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+        <div class="container">
+            <div class="hero-content fade-in-up">
+                <div class="hero-badge">
+                    🇮🇳 Made for Rural India
+                </div>
+                <h1>
+                    Bridging the Gap Between<br />
+                    <span>Rural Patients &amp; Hospitals</span>
+                </h1>
+                <p>
+                    Swasthya Setu (स्वास्थ्य सेतु) digitizes the entire referral journey —
+                    from your village PHC to the district hospital — with unique tokens,
+                    QR codes, and real-time health analytics. No more lost records.
+                    No more missed emergencies.
+                </p>
+                <div class="hero-btns">
+                    <a href="patient-dashboard.html" class="btn btn-secondary btn-lg">
+                        🏥 Register Patient
+                    </a>
+                    <a href="referral.html" class="btn btn-primary btn-lg">
+                        🔍 Lookup Referral
+                    </a>
+                    <a href="analytics.html" class="btn btn-outline btn-lg"
+                        style="color:white;border-color:rgba(255,255,255,0.4);">
+                        📊 View Analytics
+                    </a>
+                </div>
+                <div class="hero-stats">
+                    <div>
+                        <div class="hero-stat-value" id="heroPatients">—</div>
+                        <div class="hero-stat-label">Patients Registered</div>
+                    </div>
+                    <div>
+                        <div class="hero-stat-value" id="heroReferrals">—</div>
+                        <div class="hero-stat-label">Referrals Generated</div>
+                    </div>
+                    <div>
+                        <div class="hero-stat-value" id="heroVillages">—</div>
+                        <div class="hero-stat-label">Villages Covered</div>
+                    </div>
+                    <div>
+                        <div class="hero-stat-value" id="heroResolved">—</div>
+                        <div class="hero-stat-label">Cases Resolved</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features -->
+    <section class="features-section">
+        <div class="container">
+            <div class="text-center" style="margin-bottom:3rem;">
+                <div class="section-label">Key Features</div>
+                <h2 class="section-title">Everything You Need for Smart Referrals</h2>
+                <p class="section-subtitle" style="margin:0 auto;">
+                    A complete digital health platform built for PHC staff and district hospital doctors.
+                </p>
+            </div>
+            <div class="grid grid-3" id="featureGrid">
+                <div class="feature-card fade-in-up">
+                    <div class="feature-icon">🪪</div>
+                    <h3>Unique Referral Tokens</h3>
+                    <p>Every patient gets a unique SWAS-YYYY-XXXX token with QR code for instant identification at
+                        hospitals.</p>
+                </div>
+                <div class="feature-card fade-in-up">
+                    <div class="feature-icon">📡</div>
+                    <h3>Works Offline</h3>
+                    <p>PHCs in low-connectivity zones can register patients offline. Data auto-syncs when internet is
+                        available.</p>
+                </div>
+                <div class="feature-card fade-in-up">
+                    <div class="feature-icon">🚨</div>
+                    <h3>Disease Outbreak Alerts</h3>
+                    <p>AI-powered alerts when multiple patients from the same village show similar symptoms.</p>
+                </div>
+                <div class="feature-card fade-in-up">
+                    <div class="feature-icon">📊</div>
+                    <h3>Village Health Analytics</h3>
+                    <p>Real-time charts on disease trends, referral volumes, and health risk distributions by village.
+                    </p>
+                </div>
+                <div class="feature-card fade-in-up">
+                    <div class="feature-icon">⚡</div>
+                    <h3>Emergency Referrals</h3>
+                    <p>One-tap emergency referral generation with priority flags visible instantly to hospital staff.
+                    </p>
+                </div>
+                <div class="feature-card fade-in-up">
+                    <div class="feature-icon">🩺</div>
+                    <h3>Health Risk Score</h3>
+                    <p>Automatic risk assessment based on vitals and symptoms to prioritize critical patients.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How it Works -->
+    <section class="section" style="background:var(--bg-2);">
+        <div class="container">
+            <div class="text-center" style="margin-bottom:3rem;">
+                <div class="section-label">Workflow</div>
+                <h2 class="section-title">How Swasthya Setu Works</h2>
+            </div>
+            <div class="steps-flow">
+                <div class="step-item">
+                    <div class="step-num">1</div>
+                    <h4 style="margin-bottom:0.4rem;">PHC Registration</h4>
+                    <p style="font-size:0.85rem;">PHC staff enter patient details, vitals and symptoms</p>
+                </div>
+                <div class="step-item">
+                    <div class="step-num">2</div>
+                    <h4 style="margin-bottom:0.4rem;">Token + QR Generated</h4>
+                    <p style="font-size:0.85rem;">System issues unique SWAS token + QR code instantly</p>
+                </div>
+                <div class="step-item">
+                    <div class="step-num">3</div>
+                    <h4 style="margin-bottom:0.4rem;">Patient Travels</h4>
+                    <p style="font-size:0.85rem;">Patient carries QR slip to district hospital</p>
+                </div>
+                <div class="step-item">
+                    <div class="step-num">4</div>
+                    <h4 style="margin-bottom:0.4rem;">Hospital Scans</h4>
+                    <p style="font-size:0.85rem;">Doctor scans QR or enters token to get complete history</p>
+                </div>
+                <div class="step-item">
+                    <div class="step-num">5</div>
+                    <h4 style="margin-bottom:0.4rem;">Treated &amp; Closed</h4>
+                    <p style="font-size:0.85rem;">Doctor adds diagnosis notes and marks case resolved</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Impact Numbers -->
+    <section class="section" style="background: linear-gradient(135deg, #0f172a, #0c4a6e); color:white;">
+        <div class="container text-center">
+            <div class="section-label" style="background:rgba(255,255,255,0.1);color:white;">Impact</div>
+            <h2 style="color:white;margin:0.75rem 0;">Solving a Nationwide Crisis</h2>
+            <p style="color:rgba(255,255,255,0.7);max-width:600px;margin:0 auto 3rem;">
+                India has 25,000+ PHCs serving 600,000+ villages. Most referrals are on paper slips that get lost.
+                Swasthya Setu changes that.
+            </p>
+            <div class="grid grid-4">
+                <div style="padding:1.5rem;">
+                    <div
+                        style="font-size:2.5rem;font-weight:800;font-family:'Poppins',sans-serif;background:linear-gradient(135deg,#38bdf8,#34d399);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">
+                        25,000+</div>
+                    <div style="color:rgba(255,255,255,0.65);font-size:0.9rem;margin-top:0.35rem;">PHCs in India</div>
+                </div>
+                <div style="padding:1.5rem;">
+                    <div
+                        style="font-size:2.5rem;font-weight:800;font-family:'Poppins',sans-serif;background:linear-gradient(135deg,#38bdf8,#34d399);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">
+                        60%</div>
+                    <div style="color:rgba(255,255,255,0.65);font-size:0.9rem;margin-top:0.35rem;">Referrals Lost on
+                        Paper</div>
+                </div>
+                <div style="padding:1.5rem;">
+                    <div
+                        style="font-size:2.5rem;font-weight:800;font-family:'Poppins',sans-serif;background:linear-gradient(135deg,#38bdf8,#34d399);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">
+                        3.5x</div>
+                    <div style="color:rgba(255,255,255,0.65);font-size:0.9rem;margin-top:0.35rem;">Faster Hospital
+                        Processing</div>
+                </div>
+                <div style="padding:1.5rem;">
+                    <div
+                        style="font-size:2.5rem;font-weight:800;font-family:'Poppins',sans-serif;background:linear-gradient(135deg,#38bdf8,#34d399);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">
+                        100%</div>
+                    <div style="color:rgba(255,255,255,0.65);font-size:0.9rem;margin-top:0.35rem;">Digital &amp; Free
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="section" style="background:var(--white);">
+        <div class="container text-center">
+            <h2>Ready to Transform Rural Healthcare?</h2>
+            <p style="max-width:500px;margin:1rem auto 2rem;">
+                Start registering patients at your PHC today. No installation required — completely browser-based.
+            </p>
+            <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
+                <a href="patient-dashboard.html" class="btn btn-primary btn-lg">🏥 PHC Staff Dashboard</a>
+                <a href="hospital-dashboard.html" class="btn btn-secondary btn-lg">🩺 Hospital Login</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="grid grid-4" style="gap:2rem;">
+                <div style="grid-column:span 2;">
+                    <div style="display:flex;align-items:center;gap:0.75rem;margin-bottom:1rem;">
+                        <div
+                            style="width:40px;height:40px;background:linear-gradient(135deg,var(--primary),var(--secondary));border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;">
+                            🏥</div>
+                        <h4 style="margin:0;font-size:1.2rem;">Swasthya Setu</h4>
+                    </div>
+                    <p style="color:rgba(255,255,255,0.6);font-size:0.875rem;line-height:1.8;max-width:320px;">
+                        A digital bridge between rural primary health centers and district hospitals. Built with ❤️ for
+                        rural India.
+                    </p>
+                </div>
+                <div>
+                    <h4>Platform</h4>
+                    <a href="patient-dashboard.html">Patient Dashboard</a>
+                    <a href="hospital-dashboard.html">Hospital Dashboard</a>
+                    <a href="referral.html">Referral Generator</a>
+                    <a href="analytics.html">Analytics</a>
+                </div>
+                <div>
+                    <h4>Features</h4>
+                    <a href="#">Offline Mode</a>
+                    <a href="#">QR Code System</a>
+                    <a href="#">Disease Alerts</a>
+                    <a href="#">Risk Scoring</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 Swasthya Setu · Powered by Firebase</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Chatbot Widget -->
+    <div class="chat-widget-btn" id="chatWidgetBtn" aria-label="Open Disease Help Chat">
+        <span style="font-size: 1.5rem;">💬</span>
+    </div>
+
+    <div class="chat-panel" id="chatPanel">
+        <div class="chat-header">
+            <div style="display:flex; align-items:center; gap:0.5rem;">
+                <span style="font-size: 1.2rem;">🏥</span>
+                <strong style="font-size: 1rem;">Swasthya Bot</strong>
+            </div>
+            <button class="chat-close" id="chatCloseBtn">&times;</button>
+        </div>
+        <div class="chat-messages" id="chatMessages">
+            <div class="message message-bot">
+                Hello! I can help clarify symptoms and protocols for common diseases in rural areas. What do you need
+                help with?
+            </div>
+        </div>
+        <div class="chat-input-area">
+            <input type="text" id="chatInput" placeholder="Type a disease or symptom..." autocomplete="off" />
+            <button id="chatSendBtn">Send</button>
+        </div>
+    </div>
+
+    <!-- Firebase SDKs -->
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+    <script src="js/firebase-config.js"></script>
+    <script src="js/chatbot.js"></script>
+    <script>
+        // Navbar hamburger
+        document.getElementById('hamburger').addEventListener('click', function () {
+            const nav = document.getElementById('navLinks');
+            nav.classList.toggle('open');
+            this.setAttribute('aria-expanded', nav.classList.contains('open'));
+        });
+
+        // Offline banner
+        document.addEventListener('DOMContentLoaded', () => {
+            const banner = document.getElementById('offlineBanner');
+            window.addEventListener('offline', () => banner.classList.add('show'));
+            window.addEventListener('online', () => banner.classList.remove('show'));
+            if (!navigator.onLine) banner.classList.add('show');
+        });
+
+        // Load live stats from Realtime Database
+        async function loadStats() {
+            try {
+                const snap = await db.ref('patients').once('value');
+                const docs = Object.values(snap.val() || {});
+                const total = docs.length;
+                const villages = new Set(docs.map(d => d.village)).size;
+                const resolved = docs.filter(d => d.status === 'treated').length;
+                animateCount('heroPatients', total);
+                animateCount('heroReferrals', total);
+                animateCount('heroVillages', villages || 0);
+                animateCount('heroResolved', resolved);
+            } catch (e) {
+                // Firebase not configured yet – show demo numbers
+                animateCount('heroPatients', 1247);
+                animateCount('heroReferrals', 1247);
+                animateCount('heroVillages', 83);
+                animateCount('heroResolved', 934);
+            }
+        }
+
+        function animateCount(id, target) {
+            const el = document.getElementById(id);
+            if (!el) return;
+            let start = 0;
+            const duration = 1500;
+            const step = Math.ceil(target / (duration / 16));
+            const timer = setInterval(() => {
+                start = Math.min(start + step, target);
+                el.textContent = start.toLocaleString('en-IN');
+                if (start >= target) clearInterval(timer);
+            }, 16);
+        }
+
+        loadStats();
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Referral Lookup – Swasthya Setu</title>
+    <meta name="description" content="Look up a patient referral by token or scan QR code on Swasthya Setu." />
+    <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body>
+
+    <div class="offline-banner" id="offlineBanner">
+        📡 You're offline — Some features may be limited
+    </div>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <div class="logo-icon">🏥</div>
+                <span>Swasthya Setu</span>
+            </div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="patient-dashboard.html">Patient Dashboard</a></li>
+                <li><a href="hospital-dashboard.html">Hospital Dashboard</a></li>
+                <li><a href="referral.html" class="active">Referral</a></li>
+                <li><a href="analytics.html">Analytics</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Banner -->
+    <section style="background:linear-gradient(135deg,#0f172a,#0c4a6e);padding:3rem 0;color:white;text-align:center;">
+        <div class="container">
+            <div class="hero-badge" style="margin:0 auto 1rem;">🔖 Referral System</div>
+            <h1 style="font-size:2rem;margin-bottom:0.75rem;">Referral Token Lookup</h1>
+            <p style="color:rgba(255,255,255,0.75);max-width:520px;margin:0 auto;">
+                Enter a SWAS referral token or scan the patient's QR code to access their complete medical record
+                instantly.
+            </p>
+        </div>
+    </section>
+
+    <main style="padding:3rem 0;">
+        <div class="container">
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:2rem;max-width:900px;margin:0 auto;"
+                id="referralGrid">
+
+                <!-- Search Card -->
+                <div class="card" style="height:fit-content;">
+                    <div class="card-header">
+                        <div class="card-title">🔍 Search by Token</div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="tokenInput">Referral Token</label>
+                        <input type="text" class="form-control" id="tokenInput" placeholder="SWAS-2026-XXXX"
+                            style="font-family:'Courier New',monospace;font-size:1.1rem;letter-spacing:0.08em;text-transform:uppercase;"
+                            autocomplete="off" />
+                        <div class="form-hint">Token format: SWAS-YYYY-XXXX (auto-capitalizes)</div>
+                    </div>
+                    <button class="btn btn-primary w-full" id="searchBtn" style="width:100%;">
+                        <span id="searchBtnText">🔍 Fetch Patient Record</span>
+                        <span class="loader" id="searchLoader" style="display:none;"></span>
+                    </button>
+
+                    <div class="divider">or</div>
+
+                    <!-- Generate New Referral -->
+                    <div class="card-title" style="margin-bottom:1rem;">➕ Generate New Referral</div>
+                    <p style="font-size:0.85rem;color:var(--text-2);margin-bottom:1rem;">
+                        Quickly generate a referral token for a patient. Full registration available in Patient
+                        Dashboard.
+                    </p>
+                    <div class="form-group">
+                        <label class="form-label" for="quickName">Patient Name <span class="required">*</span></label>
+                        <input type="text" class="form-control" id="quickName" placeholder="Full name" />
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label" for="quickAge">Age</label>
+                            <input type="number" class="form-control" id="quickAge" placeholder="Years" />
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="quickVillage">Village</label>
+                            <input type="text" class="form-control" id="quickVillage" placeholder="Village name" />
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="quickSymptoms">Symptoms</label>
+                        <textarea class="form-control" id="quickSymptoms" rows="2"
+                            placeholder="Describe symptoms…"></textarea>
+                    </div>
+                    <div style="display:flex;gap:0.75rem;flex-wrap:wrap;">
+                        <button class="btn btn-secondary" id="quickGenerateBtn" style="flex:1;">✅ Generate
+                            Token</button>
+                        <button class="btn btn-emergency btn-sm" id="quickEmergencyBtn">🚨 Emergency</button>
+                    </div>
+                </div>
+
+                <!-- Result Panel -->
+                <div id="resultPanel">
+                    <!-- QR Generated -->
+                    <div class="card" id="generatedCard" style="display:none;text-align:center;margin-bottom:1.5rem;">
+                        <div class="card-header">
+                            <div class="card-title">🎉 Referral Generated!</div>
+                        </div>
+                        <div id="emergencyGeneratedBadge" style="display:none;margin-bottom:1rem;">
+                            <span class="emergency-badge">🚨 EMERGENCY REFERRAL</span>
+                        </div>
+                        <div class="token-display" id="generatedToken">—</div>
+                        <div class="qr-box"
+                            style="margin-top:1rem;background:var(--bg-2);padding:1.25rem;border-radius:12px;">
+                            <div id="generatedQR" style="display:flex;justify-content:center;margin-bottom:0.5rem;">
+                            </div>
+                            <p style="font-size:0.75rem;color:var(--text-3);">Scan at hospital reception</p>
+                        </div>
+                        <p style="font-size:0.8rem;color:var(--text-2);margin-top:0.75rem;" id="generatedPatientName">
+                        </p>
+                        <div style="display:flex;gap:0.5rem;justify-content:center;margin-top:0.75rem;">
+                            <button class="btn btn-ghost btn-sm" onclick="window.print()">🖨️ Print</button>
+                            <button class="btn btn-ghost btn-sm" id="copyGenToken">📋 Copy</button>
+                            <a href="patient-dashboard.html" class="btn btn-outline btn-sm">📋 Full Registration</a>
+                        </div>
+                    </div>
+
+                    <!-- Lookup Result -->
+                    <div id="lookupResultPanel" style="display:none;"></div>
+
+                    <!-- Empty State -->
+                    <div id="emptyState" class="card" style="text-align:center;padding:3rem;">
+                        <div style="font-size:4rem;margin-bottom:1rem;">🏷️</div>
+                        <h3 style="margin-bottom:0.5rem;">Find Any Patient Record</h3>
+                        <p>Enter a referral token on the left to instantly access full patient history</p>
+                        <div style="margin-top:2rem;padding-top:1.5rem;border-top:1px solid var(--border);">
+                            <p style="font-size:0.85rem;color:var(--text-3);margin-bottom:0.75rem;">Recent referrals
+                                (from this session)</p>
+                            <div id="recentTokens"
+                                style="display:flex;flex-wrap:wrap;gap:0.5rem;justify-content:center;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Firebase SDKs -->
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script src="js/firebase-config.js"></script>
+    <script src="js/referral.js"></script>
+</body>
+
+</html>

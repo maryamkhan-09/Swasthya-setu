@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Patient Dashboard – Swasthya Setu</title>
+    <meta name="description" content="PHC patient registration and referral management dashboard for Swasthya Setu." />
+    <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body>
+
+    <!-- Offline Banner -->
+    <div class="offline-banner" id="offlineBanner">
+        📡 You're offline — Patient data will be saved locally and synced when online
+    </div>
+
+    <!-- Dashboard Layout -->
+    <div class="dashboard-layout">
+
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar" role="navigation" aria-label="Patient Dashboard Navigation">
+            <div class="sidebar-brand">
+                <div class="s-logo">🏥</div>
+                <div>
+                    <div>Swasthya Setu</div>
+                    <div style="font-size:0.7rem;opacity:0.6;font-weight:400;">PHC Staff Portal</div>
+                </div>
+            </div>
+            <nav class="sidebar-nav">
+                <div class="sidebar-section-title">Main</div>
+                <a href="#" class="active" data-tab="register" id="sideRegister">
+                    <span class="nav-icon">📋</span> Register Patient
+                </a>
+                <a href="#" data-tab="history" id="sideHistory">
+                    <span class="nav-icon">📜</span> Referral History
+                </a>
+                <a href="#" data-tab="referral" id="sideReferral">
+                    <span class="nav-icon">🔖</span> My Referrals
+                </a>
+                <div class="sidebar-section-title">Tools</div>
+                <a href="referral.html">
+                    <span class="nav-icon">🔍</span> Lookup Referral
+                </a>
+                <a href="analytics.html">
+                    <span class="nav-icon">📊</span> Analytics
+                </a>
+                <div class="sidebar-section-title">Navigation</div>
+                <a href="index.html">
+                    <span class="nav-icon">🏠</span> Home
+                </a>
+                <a href="hospital-dashboard.html">
+                    <span class="nav-icon">🏥</span> Hospital Portal
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                <div style="display:flex;align-items:center;gap:0.5rem;font-size:0.8rem;color:rgba(255,255,255,0.6);">
+                    <span class="status-dot green"></span> PHC Staff
+                    <span id="offlineCount"
+                        style="margin-left:auto;background:var(--warning);color:white;border-radius:999px;padding:1px 7px;font-size:0.7rem;display:none;">0
+                        queued</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Topbar -->
+            <div class="topbar">
+                <div style="display:flex;align-items:center;gap:1rem;">
+                    <button class="btn btn-outline btn-sm" id="sidebarToggle" aria-label="Toggle sidebar"
+                        style="display:none;">☰</button>
+                    <div>
+                        <div style="font-weight:700;font-size:0.95rem;">Patient Registration</div>
+                        <div style="font-size:0.78rem;color:var(--text-3);">Primary Health Center Portal</div>
+                    </div>
+                </div>
+                <div style="display:flex;align-items:center;gap:1rem;">
+                    <button class="btn btn-danger btn-sm" id="emergencyTopBtn" title="Generate Emergency Referral">🚨
+                        Emergency</button>
+                    <div class="avatar" title="PHC Staff">👩‍⚕️</div>
+                </div>
+            </div>
+
+            <div class="page-content">
+
+                <!-- Outbreak Alerts -->
+                <div id="outbreakContainer"></div>
+
+                <!-- Tab Panel -->
+                <div class="tabs" role="tablist">
+                    <button class="tab-btn active" role="tab" aria-selected="true" data-target="panelRegister"
+                        id="tabRegister">📋 Register Patient</button>
+                    <button class="tab-btn" role="tab" aria-selected="false" data-target="panelHistory"
+                        id="tabHistory">📜 History</button>
+                    <button class="tab-btn" role="tab" aria-selected="false" data-target="panelReferrals"
+                        id="tabReferrals">🔖 My Referrals</button>
+                </div>
+
+                <!-- Panel: Register Patient -->
+                <div class="tab-panel active" id="panelRegister" role="tabpanel">
+                    <div style="display:grid;grid-template-columns:1fr 360px;gap:1.5rem;" id="registerGrid">
+
+                        <!-- Registration Form -->
+                        <div class="card">
+                            <div class="card-header">
+                                <div class="card-title">🧑‍⚕️ New Patient Registration</div>
+                                <button class="btn btn-emergency btn-sm" id="emergencyBtn">🚨 Emergency
+                                    Referral</button>
+                            </div>
+
+                            <form id="patientForm" novalidate>
+                                <!-- Personal Info -->
+                                <div
+                                    style="background:var(--bg-2);border-radius:var(--radius);padding:1.25rem;margin-bottom:1.25rem;">
+                                    <div
+                                        style="font-weight:700;font-size:0.85rem;color:var(--text);margin-bottom:1rem;display:flex;align-items:center;gap:0.5rem;">
+                                        👤 Personal Information</div>
+                                    <div class="form-row">
+                                        <div class="form-group" style="margin-bottom:0;">
+                                            <label class="form-label" for="patientName">Patient Name <span
+                                                    class="required">*</span></label>
+                                            <input type="text" class="form-control" id="patientName"
+                                                placeholder="Full name" required />
+                                        </div>
+                                        <div class="form-group" style="margin-bottom:0;">
+                                            <label class="form-label" for="patientAge">Age <span
+                                                    class="required">*</span></label>
+                                            <input type="number" class="form-control" id="patientAge"
+                                                placeholder="Years" min="0" max="120" required />
+                                        </div>
+                                    </div>
+                                    <div class="form-row" style="margin-top:1rem;">
+                                        <div class="form-group" style="margin-bottom:0;">
+                                            <label class="form-label" for="patientGender">Gender <span
+                                                    class="required">*</span></label>
+                                            <select class="form-control" id="patientGender" required>
+                                                <option value="">Select gender</option>
+                                                <option value="Male">Male</option>
+                                                <option value="Female">Female</option>
+                                                <option value="Other">Other</option>
+                                            </select>
+                                        </div>
+                                        <div class="form-group" style="margin-bottom:0;">
+                                            <label class="form-label" for="patientVillage">Village Name <span
+                                                    class="required">*</span></label>
+                                            <input type="text" class="form-control" id="patientVillage"
+                                                placeholder="e.g. Rampur" required />
+                                        </div>
+                                    </div>
+                                    <div class="form-group" style="margin-top:1rem;margin-bottom:0;">
+                                        <label class="form-label" for="patientPhone">Phone Number</label>
+                                        <input type="tel" class="form-control" id="patientPhone"
+                                            placeholder="10-digit mobile number" />
+                                    </div>
+                                </div>
+
+                                <!-- Vitals -->
+                                <div
+                                    style="background:var(--bg-2);border-radius:var(--radius);padding:1.25rem;margin-bottom:1.25rem;">
+                                    <div
+                                        style="font-weight:700;font-size:0.85rem;color:var(--text);margin-bottom:1rem;display:flex;align-items:center;gap:0.5rem;">
+                                        ❤️ Vitals</div>
+                                    <div class="vitals-grid">
+                                        <div class="form-group" style="margin-bottom:0;">
+                                            <label class="form-label" for="temperature">Temperature (°F)</label>
+                                            <input type="number" class="form-control" id="temperature"
+                                                placeholder="98.6" step="0.1" min="90" max="115" />
+                                        </div>
+                                        <div class="form-group" style="margin-bottom:0;">
+                                            <label class="form-label" for="bloodPressure">Blood Pressure</label>
+                                            <input type="text" class="form-control" id="bloodPressure"
+                                                placeholder="120/80" />
+                                        </div>
+                                        <div class="form-group" style="margin-bottom:0;">
+                                            <label class="form-label" for="pulse">Pulse (bpm)</label>
+                                            <input type="number" class="form-control" id="pulse" placeholder="72"
+                                                min="20" max="250" />
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Clinical Info -->
+                                <div
+                                    style="background:var(--bg-2);border-radius:var(--radius);padding:1.25rem;margin-bottom:1.25rem;">
+                                    <div
+                                        style="font-weight:700;font-size:0.85rem;color:var(--text);margin-bottom:1rem;display:flex;align-items:center;gap:0.5rem;">
+                                        🩺 Clinical Information</div>
+                                    <div class="form-group">
+                                        <label class="form-label" for="symptoms">Symptoms <span
+                                                class="required">*</span></label>
+                                        <textarea class="form-control" id="symptoms"
+                                            placeholder="Describe symptoms in detail (e.g. high fever, headache, body aches)"
+                                            rows="3" required></textarea>
+                                        <div style="display:flex; gap:0.4rem; flex-wrap:wrap; margin-top:0.5rem;">
+                                            <span class="badge badge-gray" style="cursor:pointer;"
+                                                onclick="addSymptom('Fever')">+ Fever</span>
+                                            <span class="badge badge-gray" style="cursor:pointer;"
+                                                onclick="addSymptom('Diabetes')">+ Diabetes</span>
+                                            <span class="badge badge-gray" style="cursor:pointer;"
+                                                onclick="addSymptom('Low Hemoglobin')">+ Low Hemoglobin</span>
+                                            <span class="badge badge-gray" style="cursor:pointer;"
+                                                onclick="addSymptom('Anemia')">+ Anemia</span>
+                                            <span class="badge badge-gray" style="cursor:pointer;"
+                                                onclick="addSymptom('Malaria')">+ Malaria</span>
+                                            <span class="badge badge-gray" style="cursor:pointer;"
+                                                onclick="addSymptom('Typhoid')">+ Typhoid</span>
+                                            <span class="badge badge-gray" style="cursor:pointer;"
+                                                onclick="addSymptom('Tuberculosis')">+ Tuberculosis</span>
+                                        </div>
+                                    </div>
+                                    <div class="form-group" style="margin-bottom:0;">
+                                        <label class="form-label" for="medicines">Medicines Prescribed at PHC</label>
+                                        <textarea class="form-control" id="medicines"
+                                            placeholder="e.g. Paracetamol 500mg, ORS, Chloroquine..."
+                                            rows="2"></textarea>
+                                    </div>
+                                </div>
+
+                                <div style="display:flex;gap:1rem;flex-wrap:wrap;">
+                                    <button type="submit" class="btn btn-secondary btn-lg" id="submitBtn"
+                                        style="flex:1;">
+                                        <span id="submitText">✅ Register &amp; Generate Token</span>
+                                        <span class="loader" id="submitLoader" style="display:none;"></span>
+                                    </button>
+                                    <button type="button" class="btn btn-outline" id="resetBtn">🔄 Reset</button>
+                                </div>
+                            </form>
+                        </div>
+
+                        <!-- Right Panel: Token + Risk -->
+                        <div style="display:flex;flex-direction:column;gap:1.5rem;">
+
+                            <!-- Token Card (hidden until generated) -->
+                            <div class="token-card" id="tokenCard" style="display:none;">
+                                <div class="token-card-content">
+                                    <div id="emergencyBadgeWrap" style="margin-bottom:1rem;display:none;">
+                                        <span class="emergency-badge">🚨 EMERGENCY REFERRAL</span>
+                                    </div>
+                                    <div style="font-size:0.8rem;color:rgba(255,255,255,0.6);margin-bottom:0.5rem;">
+                                        Referral Token</div>
+                                    <div class="token-display" id="tokenDisplay">—</div>
+                                    <div class="qr-box" id="qrBox"
+                                        style="margin-top:1.25rem;background:white;padding:1rem;border-radius:12px;border:none;">
+                                        <div id="qrcode" style="display:flex;justify-content:center;"></div>
+                                        <p style="color:var(--text-2);margin-top:0.5rem;font-size:0.78rem;">Scan at
+                                            hospital reception</p>
+                                    </div>
+                                    <div style="margin-top:1rem;display:flex;gap:0.5rem;justify-content:center;">
+                                        <button class="btn btn-ghost btn-sm" id="printBtn">🖨️ Print</button>
+                                        <button class="btn btn-ghost btn-sm" id="copyTokenBtn">📋 Copy Token</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Risk Score Card -->
+                            <div class="card" id="riskCard" style="display:none;">
+                                <div class="card-header">
+                                    <div class="card-title">🎯 Health Risk Score</div>
+                                </div>
+                                <div class="risk-score-container">
+                                    <div class="risk-dial">
+                                        <div class="risk-ring" id="riskRing">
+                                            <div class="risk-number" id="riskNumber">0</div>
+                                            <div class="risk-label" id="riskLabel">LOW</div>
+                                        </div>
+                                    </div>
+                                    <div style="margin-top:1rem;">
+                                        <div class="risk-bar">
+                                            <div class="risk-bar-fill" id="riskBarFill"
+                                                style="width:0;background:var(--secondary);"></div>
+                                        </div>
+                                        <p style="font-size:0.8rem;color:var(--text-2);margin-top:0.75rem;"
+                                            id="riskDescription">
+                                            Fill in patient vitals and symptoms to calculate risk.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Quick Stats -->
+                            <div class="card">
+                                <div class="card-header">
+                                    <div class="card-title">📊 Today's Summary</div>
+                                </div>
+                                <div style="display:flex;flex-direction:column;gap:0.75rem;">
+                                    <div
+                                        style="display:flex;justify-content:space-between;align-items:center;padding:0.6rem;background:var(--bg-2);border-radius:var(--radius);">
+                                        <span style="font-size:0.85rem;color:var(--text-2);">Today's
+                                            Registrations</span>
+                                        <span class="badge badge-blue" id="todayCount">0</span>
+                                    </div>
+                                    <div
+                                        style="display:flex;justify-content:space-between;align-items:center;padding:0.6rem;background:var(--bg-2);border-radius:var(--radius);">
+                                        <span style="font-size:0.85rem;color:var(--text-2);">Pending Referrals</span>
+                                        <span class="badge badge-amber" id="pendingCount">0</span>
+                                    </div>
+                                    <div
+                                        style="display:flex;justify-content:space-between;align-items:center;padding:0.6rem;background:var(--bg-2);border-radius:var(--radius);">
+                                        <span style="font-size:0.85rem;color:var(--text-2);">Offline Queue</span>
+                                        <span class="badge badge-gray" id="offlineQueueCount">0</span>
+                                    </div>
+                                    <div
+                                        style="display:flex;justify-content:space-between;align-items:center;padding:0.6rem;background:var(--bg-2);border-radius:var(--radius);">
+                                        <span style="font-size:0.85rem;color:var(--text-2);">Emergency Referrals</span>
+                                        <span class="badge badge-red" id="emergencyCount">0</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Panel: History -->
+                <div class="tab-panel" id="panelHistory" role="tabpanel">
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title">📜 All Patient Records</div>
+                            <div style="display:flex;gap:0.75rem;align-items:center;flex-wrap:wrap;">
+                                <button class="btn btn-sm btn-outline" style="color:#ef4444; border-color:#ef4444;"
+                                    id="deleteAllBtn">🗑️ Delete All</button>
+                                <button class="btn btn-sm btn-outline"
+                                    style="color:#ef4444; border-color:#ef4444; display:none;"
+                                    id="deleteSelectedBtn">🗑️ Delete Selected</button>
+                                <div class="search-bar">
+                                    <span class="search-icon">🔍</span>
+                                    <input type="text" placeholder="Search by name, token, village..."
+                                        id="searchInput" />
+                                </div>
+                                <select class="form-control" id="statusFilter"
+                                    style="width:auto;padding:0.5rem 2rem 0.5rem 0.75rem;">
+                                    <option value="">All Status</option>
+                                    <option value="pending">Pending</option>
+                                    <option value="treated">Treated</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="table-wrap">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th style="width: 40px;"><input type="checkbox" id="selectAllCheckbox"
+                                                title="Select All"></th>
+                                        <th>Token</th>
+                                        <th>Patient</th>
+                                        <th>Age/Gender</th>
+                                        <th>Village</th>
+                                        <th>Symptoms</th>
+                                        <th>Risk</th>
+                                        <th>Status</th>
+                                        <th>Date</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="historyTableBody">
+                                    <tr>
+                                        <td colspan="10" class="table-empty">Loading records…</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Panel: My Referrals -->
+                <div class="tab-panel" id="panelReferrals" role="tabpanel">
+                    <div id="referralsGrid"
+                        style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1.5rem;">
+                        <div class="card" style="text-align:center;grid-column:1/-1;padding:3rem;">
+                            <div style="font-size:3rem;margin-bottom:1rem;">📋</div>
+                            <p>Loading referrals…</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div><!-- end page-content -->
+        </main>
+    </div><!-- end dashboard-layout -->
+
+    <!-- Edit Patient Modal -->
+    <div class="modal-overlay" id="editModal" role="dialog" aria-modal="true" aria-labelledby="editModalTitle">
+        <div class="modal modal-lg">
+            <div class="modal-header">
+                <h3 id="editModalTitle">✏️ Edit Patient Record</h3>
+                <button class="modal-close" id="closeEditModal" aria-label="Close">✕</button>
+            </div>
+            <form id="editForm">
+                <input type="hidden" id="editToken" />
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label" for="editName">Patient Name</label>
+                        <input type="text" class="form-control" id="editName" />
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="editAge">Age</label>
+                        <input type="number" class="form-control" id="editAge" />
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label" for="editGender">Gender</label>
+                        <select class="form-control" id="editGender">
+                            <option>Male</option>
+                            <option>Female</option>
+                            <option>Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="editVillage">Village</label>
+                        <input type="text" class="form-control" id="editVillage" />
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="editSymptoms">Symptoms</label>
+                    <textarea class="form-control" id="editSymptoms" rows="3"></textarea>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label" for="editTemp">Temperature (°F)</label>
+                        <input type="number" class="form-control" id="editTemp" step="0.1" />
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="editBP">Blood Pressure</label>
+                        <input type="text" class="form-control" id="editBP" />
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="editPulse">Pulse (bpm)</label>
+                    <input type="number" class="form-control" id="editPulse" />
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="editMedicines">Medicines</label>
+                    <textarea class="form-control" id="editMedicines" rows="2"></textarea>
+                </div>
+                <div style="display:flex;gap:1rem;margin-top:0.5rem;">
+                    <button type="submit" class="btn btn-primary" style="flex:1;">💾 Save Changes</button>
+                    <button type="button" class="btn btn-outline" id="cancelEdit">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- View Detail Modal -->
+    <div class="modal-overlay" id="viewModal" role="dialog" aria-modal="true" aria-labelledby="viewModalTitle">
+        <div class="modal modal-lg">
+            <div class="modal-header">
+                <h3 id="viewModalTitle">🧑‍⚕️ Patient Details</h3>
+                <button class="modal-close" id="closeViewModal" aria-label="Close">✕</button>
+            </div>
+            <div id="viewModalBody"></div>
+        </div>
+    </div>
+
+    <!-- Firebase SDKs -->
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+    <!-- QR Code Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script src="js/firebase-config.js"></script>
+    <script src="js/patient.js"></script>
+</body>
+
+</html>

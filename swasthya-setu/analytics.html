@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Analytics Dashboard – Swasthya Setu</title>
+    <meta name="description"
+        content="Real-time health analytics, disease outbreak tracking, and village health trends for Swasthya Setu." />
+    <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body>
+
+    <div class="offline-banner" id="offlineBanner">
+        📡 You're offline — Analytics may be unavailable
+    </div>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <div class="logo-icon">🏥</div>
+                <span>Swasthya Setu</span>
+            </div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="patient-dashboard.html">Patient</a></li>
+                <li><a href="hospital-dashboard.html">Hospital</a></li>
+                <li><a href="referral.html">Referral</a></li>
+                <li><a href="analytics.html" class="active">Analytics</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button class="btn btn-outline btn-sm" id="refreshAll">🔄 Refresh</button>
+                <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section style="background:linear-gradient(135deg,#0f172a,#0c4a6e,#065f46);padding:2.5rem 0;color:white;">
+        <div class="container"
+            style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;">
+            <div>
+                <div class="hero-badge" style="margin-bottom:0.75rem;">📊 Live Analytics</div>
+                <h1 style="font-size:2rem;margin-bottom:0.35rem;">Village Health Analytics</h1>
+                <p style="color:rgba(255,255,255,0.7);">Real-time disease monitoring and referral intelligence</p>
+            </div>
+            <div style="display:flex;gap:1rem;flex-wrap:wrap;">
+                <div
+                    style="background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);backdrop-filter:blur(10px);padding:1rem 1.5rem;border-radius:16px;text-align:center;">
+                    <div style="font-size:1.8rem;font-weight:800;font-family:'Poppins',sans-serif;" id="headerTotal">—
+                    </div>
+                    <div style="font-size:0.78rem;color:rgba(255,255,255,0.6);">Total Referrals</div>
+                </div>
+                <div
+                    style="background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);backdrop-filter:blur(10px);padding:1rem 1.5rem;border-radius:16px;text-align:center;">
+                    <div style="font-size:1.8rem;font-weight:800;font-family:'Poppins',sans-serif;" id="headerVillages">
+                        —</div>
+                    <div style="font-size:0.78rem;color:rgba(255,255,255,0.6);">Villages Covered</div>
+                </div>
+                <div
+                    style="background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);backdrop-filter:blur(10px);padding:1rem 1.5rem;border-radius:16px;text-align:center;">
+                    <div style="font-size:1.8rem;font-weight:800;font-family:'Poppins',sans-serif;"
+                        id="headerOutbreaks">—</div>
+                    <div style="font-size:0.78rem;color:rgba(255,255,255,0.6);">Outbreak Alerts</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <main style="padding:2rem 0;">
+        <div class="container">
+
+            <!-- Outbreak Alerts -->
+            <div id="outbreakSection" style="margin-bottom:2rem;"></div>
+
+            <!-- Saved Alerts History -->
+            <div class="card" id="savedAlertsCard" style="margin-bottom:2rem; display:none;">
+                <div class="card-header"
+                    style="background:rgba(239, 68, 68, 0.1); border-bottom:1px solid rgba(239, 68, 68, 0.2);">
+                    <div class="card-title" style="color:#b91c1c;">📨 Saved Outbreak Alerts</div>
+                </div>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Date Sent</th>
+                                <th>Village</th>
+                                <th>Reported Symptom</th>
+                                <th>Cases</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="savedAlertsBody">
+                            <!-- populated by js -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Stat Cards -->
+            <div class="grid grid-4" style="margin-bottom:2rem;" id="statCards">
+                <div class="stat-card blue">
+                    <div class="stat-icon blue">👥</div>
+                    <div class="stat-value" id="sTotal">—</div>
+                    <div class="stat-label">Total Referrals</div>
+                    <div class="stat-change">↑ this month</div>
+                </div>
+                <div class="stat-card amber">
+                    <div class="stat-icon amber">⏳</div>
+                    <div class="stat-value" id="sPending">—</div>
+                    <div class="stat-label">Pending</div>
+                </div>
+                <div class="stat-card green">
+                    <div class="stat-icon green">✅</div>
+                    <div class="stat-value" id="sTreated">—</div>
+                    <div class="stat-label">Resolved</div>
+                </div>
+                <div class="stat-card red">
+                    <div class="stat-icon red">🚨</div>
+                    <div class="stat-value" id="sEmergency">—</div>
+                    <div class="stat-label">Emergency</div>
+                </div>
+            </div>
+
+            <!-- Charts Row 1 -->
+            <div class="grid grid-2" style="gap:1.5rem;margin-bottom:1.5rem;">
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">📈 Weekly Referral Trend</div>
+                        <span class="badge badge-blue">Last 7 Days</span>
+                    </div>
+                    <canvas id="trendChart" height="180"></canvas>
+                </div>
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">🔵 Referral Status Breakdown</div>
+                    </div>
+                    <div style="display:flex;align-items:center;gap:1rem;">
+                        <canvas id="statusChart" style="max-width:180px;max-height:180px;"></canvas>
+                        <div id="statusLegend" style="flex:1;"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Charts Row 2 -->
+            <div class="grid grid-2" style="gap:1.5rem;margin-bottom:1.5rem;">
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">🏘️ Patients by Village</div>
+                        <span class="badge badge-green">Top 5</span>
+                    </div>
+                    <canvas id="villageChart" height="180"></canvas>
+                </div>
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">🦠 Most Common Symptoms</div>
+                    </div>
+                    <canvas id="symptomChart" height="180"></canvas>
+                </div>
+            </div>
+
+            <!-- Charts Row 3 -->
+            <div class="grid grid-2" style="gap:1.5rem;margin-bottom:1.5rem;">
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">⚠️ Risk Score Distribution</div>
+                    </div>
+                    <canvas id="riskChart" height="180"></canvas>
+                </div>
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">📅 Referrals — Age &amp; Gender</div>
+                    </div>
+                    <canvas id="demographicsChart" height="180"></canvas>
+                </div>
+            </div>
+
+            <!-- Village Health Table -->
+            <div class="card" style="margin-bottom:1.5rem;">
+                <div class="card-header">
+                    <div class="card-title">🏘️ Village Health Summary</div>
+                    <div class="search-bar" style="width:280px;">
+                        <span class="search-icon">🔍</span>
+                        <input type="text" id="villageSearch" placeholder="Search village…" />
+                    </div>
+                </div>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Village</th>
+                                <th>Total Patients</th>
+                                <th>Pending</th>
+                                <th>Treated</th>
+                                <th>Emergency</th>
+                                <th>Avg Risk</th>
+                                <th>Common Symptom</th>
+                                <th>Outbreak?</th>
+                            </tr>
+                        </thead>
+                        <tbody id="villageTableBody">
+                            <tr>
+                                <td colspan="8" class="table-empty">Loading village data…</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Firebase + Chart.js -->
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.2/dist/chart.umd.min.js"></script>
+    <script src="js/firebase-config.js"></script>
+    <script src="js/analytics.js"></script>
+</body>
+
+</html>

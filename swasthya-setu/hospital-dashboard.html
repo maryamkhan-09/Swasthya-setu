@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hospital Dashboard – Swasthya Setu</title>
+    <meta name="description"
+        content="Hospital doctor dashboard for Swasthya Setu — access patient referrals, add diagnosis and mark cases complete." />
+    <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body>
+
+    <!-- Offline Banner -->
+    <div class="offline-banner" id="offlineBanner">
+        📡 You're offline — Limited functionality available
+    </div>
+
+    <!-- LOGIN PAGE -->
+    <div id="loginPage" class="login-page">
+        <div class="login-card">
+            <div class="login-logo">
+                <div class="logo-mark">🏥</div>
+                <div>
+                    <div style="font-family:'Poppins',sans-serif;font-weight:700;font-size:1.2rem;color:var(--text);">
+                        Swasthya Setu</div>
+                    <div style="font-size:0.78rem;color:var(--text-3);">Hospital Staff Portal</div>
+                </div>
+            </div>
+            <h2 style="text-align:center;margin-bottom:0.35rem;font-size:1.4rem;">Doctor Login</h2>
+            <p style="text-align:center;font-size:0.85rem;margin-bottom:1.75rem;color:var(--text-2);">
+                Secure access for hospital medical staff
+            </p>
+
+            <div id="loginError" class="alert alert-danger" style="display:none;">
+                <span class="alert-icon">❌</span>
+                <span id="loginErrorMsg">Invalid credentials. Please try again.</span>
+            </div>
+
+            <form id="loginForm" novalidate>
+                <div class="form-group">
+                    <label class="form-label" for="loginEmail">Email Address</label>
+                    <input type="email" class="form-control" id="loginEmail" placeholder="doctor@hospital.gov.in"
+                        required autocomplete="email" />
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="loginPassword">Password</label>
+                    <div style="position:relative;">
+                        <input type="password" class="form-control" id="loginPassword" placeholder="Your password"
+                            required autocomplete="current-password" style="padding-right:3rem;" />
+                        <button type="button" id="togglePassword"
+                            style="position:absolute;right:0.75rem;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;color:var(--text-3);font-size:1rem;">👁️</button>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary w-full btn-lg" id="loginBtn"
+                    style="margin-top:0.5rem;width:100%;">
+                    <span id="loginBtnText">🔐 Sign In</span>
+                    <span class="loader" id="loginLoader" style="display:none;"></span>
+                </button>
+            </form>
+
+            <p style="text-align:center;font-size:0.78rem;color:var(--text-3);margin-top:1.5rem;">
+                📋 For PHC staff: <a href="patient-dashboard.html" style="color:var(--primary);">Patient Dashboard →</a>
+            </p>
+        </div>
+    </div>
+
+    <!-- DASHBOARD (shown after login) -->
+    <div id="dashboardPage" style="display:none;">
+        <div class="dashboard-layout">
+
+            <!-- Sidebar -->
+            <aside class="sidebar" id="sidebar">
+                <div class="sidebar-brand">
+                    <div class="s-logo">🏥</div>
+                    <div>
+                        <div>Swasthya Setu</div>
+                        <div style="font-size:0.7rem;opacity:0.6;font-weight:400;">Hospital Portal</div>
+                    </div>
+                </div>
+                <nav class="sidebar-nav">
+                    <div class="sidebar-section-title">Dashboard</div>
+                    <a href="#" class="active" data-tab="overview" id="sideOverview">
+                        <span class="nav-icon">🏠</span> Overview
+                    </a>
+                    <a href="#" data-tab="lookup" id="sideLookup">
+                        <span class="nav-icon">🔍</span> Patient Lookup
+                    </a>
+                    <a href="#" data-tab="queue" id="sideQueue">
+                        <span class="nav-icon">📋</span> Referral Queue
+                    </a>
+                    <a href="#" data-tab="analytics" id="sideAnalytics">
+                        <span class="nav-icon">📊</span> Analytics
+                    </a>
+                    <div class="sidebar-section-title">Navigation</div>
+                    <a href="index.html">
+                        <span class="nav-icon">🏠</span> Home
+                    </a>
+                    <a href="analytics.html">
+                        <span class="nav-icon">📈</span> Full Analytics
+                    </a>
+                </nav>
+                <div class="sidebar-footer">
+                    <div
+                        style="display:flex;align-items:center;gap:0.5rem;font-size:0.8rem;color:rgba(255,255,255,0.6);">
+                        <span class="status-dot green"></span>
+                        <span id="doctorNameSidebar">Doctor</span>
+                    </div>
+                    <button class="btn btn-outline btn-sm" id="logoutBtn"
+                        style="width:100%;margin-top:0.75rem;color:rgba(255,255,255,0.7);border-color:rgba(255,255,255,0.2);">🚪
+                        Logout</button>
+                </div>
+            </aside>
+
+            <!-- Main Content -->
+            <main class="main-content">
+                <div class="topbar">
+                    <div style="display:flex;align-items:center;gap:1rem;">
+                        <button class="btn btn-outline btn-sm" id="sidebarToggle" style="display:none;">☰</button>
+                        <div>
+                            <div style="font-weight:700;font-size:0.95rem;" id="topbarTitle">Hospital Dashboard</div>
+                            <div style="font-size:0.78rem;color:var(--text-3);">Welcome back, <span
+                                    id="doctorNameTop">Doctor</span></div>
+                        </div>
+                    </div>
+                    <div style="display:flex;align-items:center;gap:0.75rem;">
+                        <div id="outbreakIndicator" style="display:none;">
+                            <span class="badge badge-red" style="animation:pulse-danger 1.5s infinite;">⚠️ Outbreak
+                                Alert</span>
+                        </div>
+                        <div class="avatar" id="doctorAvatar">👨‍⚕️</div>
+                    </div>
+                </div>
+
+                <div class="page-content">
+
+                    <!-- Tabs -->
+                    <div class="tabs" role="tablist">
+                        <button class="tab-btn active" data-target="panelOverview" role="tab">🏠 Overview</button>
+                        <button class="tab-btn" data-target="panelLookup" role="tab" id="tabLookup">🔍 Patient
+                            Lookup</button>
+                        <button class="tab-btn" data-target="panelQueue" role="tab">📋 Referral Queue</button>
+                        <button class="tab-btn" data-target="panelAnalytics" role="tab">📊 Analytics</button>
+                    </div>
+
+                    <!-- Panel: Overview -->
+                    <div class="tab-panel active" id="panelOverview">
+                        <div id="outbreakBannerContainer"></div>
+                        <div class="grid grid-4" id="statsGrid" style="margin-bottom:2rem;">
+                            <div class="stat-card blue">
+                                <div class="stat-icon blue">👥</div>
+                                <div class="stat-value" id="statTotal">—</div>
+                                <div class="stat-label">Total Referrals</div>
+                            </div>
+                            <div class="stat-card amber">
+                                <div class="stat-icon amber">⏳</div>
+                                <div class="stat-value" id="statPending">—</div>
+                                <div class="stat-label">Pending</div>
+                            </div>
+                            <div class="stat-card green">
+                                <div class="stat-icon green">✅</div>
+                                <div class="stat-value" id="statTreated">—</div>
+                                <div class="stat-label">Treated</div>
+                            </div>
+                            <div class="stat-card red">
+                                <div class="stat-icon red">🚨</div>
+                                <div class="stat-value" id="statEmergency">—</div>
+                                <div class="stat-label">Emergency</div>
+                            </div>
+                        </div>
+
+                        <!-- Recent Referrals Table -->
+                        <div class="card">
+                            <div class="card-header">
+                                <div class="card-title">📋 Recent Referrals</div>
+                                <button class="btn btn-ghost btn-sm" id="refreshBtn">🔄 Refresh</button>
+                            </div>
+                            <div class="table-wrap">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Token</th>
+                                            <th>Patient</th>
+                                            <th>Village</th>
+                                            <th>Symptoms</th>
+                                            <th>Risk</th>
+                                            <th>Status</th>
+                                            <th>Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="recentTableBody">
+                                        <tr>
+                                            <td colspan="7" class="table-empty">Loading…</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Panel: Patient Lookup -->
+                    <div class="tab-panel" id="panelLookup">
+                        <div class="card">
+                            <div class="card-header">
+                                <div class="card-title">🔍 Patient Lookup by Referral Token</div>
+                            </div>
+                            <div class="search-bar" style="max-width:500px;margin-bottom:1.5rem;">
+                                <span class="search-icon">🏷️</span>
+                                <input type="text" id="tokenSearchInput"
+                                    placeholder="Enter token e.g. SWAS-2026-A3BX (auto-capitalizes)"
+                                    style="text-transform:uppercase;" />
+                            </div>
+                            <div style="display:flex;gap:0.75rem;flex-wrap:wrap;margin-bottom:1.5rem;">
+                                <button class="btn btn-primary" id="searchTokenBtn">🔍 Fetch Patient Record</button>
+                                <button class="btn btn-outline" id="clearLookupBtn">✕ Clear</button>
+                            </div>
+
+                            <div id="lookupResult" style="display:none;"></div>
+                            <div id="lookupEmpty" style="text-align:center;padding:3rem;color:var(--text-3);">
+                                <div style="font-size:3rem;margin-bottom:1rem;">🔍</div>
+                                <p>Enter a Referral Token above to fetch patient details</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Panel: Referral Queue -->
+                    <div class="tab-panel" id="panelQueue">
+                        <div class="card">
+                            <div class="card-header">
+                                <div class="card-title">📋 Referral Queue</div>
+                                <div style="display:flex;gap:0.75rem;align-items:center;">
+                                    <select class="form-control" id="queueFilter"
+                                        style="width:auto;padding:0.45rem 2rem 0.45rem 0.75rem;">
+                                        <option value="">All</option>
+                                        <option value="pending">Pending</option>
+                                        <option value="emergency">Emergency</option>
+                                        <option value="treated">Treated</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div id="queueGrid"
+                                style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1.25rem;">
+                                <div style="text-align:center;grid-column:1/-1;padding:3rem;color:var(--text-3);">
+                                    Loading referrals…</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Panel: Analytics (mini) -->
+                    <div class="tab-panel" id="panelAnalytics">
+                        <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;" id="analyticsGrid">
+                            <div class="card">
+                                <div class="card-header">
+                                    <div class="card-title">📊 Referrals by Status</div>
+                                </div>
+                                <canvas id="statusChart" height="200"></canvas>
+                            </div>
+                            <div class="card">
+                                <div class="card-header">
+                                    <div class="card-title">🏘️ Top Villages</div>
+                                </div>
+                                <canvas id="villageChart" height="200"></canvas>
+                            </div>
+                            <div class="card">
+                                <div class="card-header">
+                                    <div class="card-title">🩺 Common Symptoms</div>
+                                </div>
+                                <canvas id="symptomChart" height="200"></canvas>
+                            </div>
+                            <div class="card">
+                                <div class="card-header">
+                                    <div class="card-title">⚠️ Risk Distribution</div>
+                                </div>
+                                <canvas id="riskChart" height="200"></canvas>
+                            </div>
+                        </div>
+                        <div style="text-align:center;margin-top:1.5rem;">
+                            <a href="analytics.html" class="btn btn-primary btn-lg">📈 View Full Analytics Dashboard</a>
+                        </div>
+                    </div>
+
+                </div><!-- end page-content -->
+            </main>
+        </div>
+    </div>
+
+    <!-- Diagnosis Modal -->
+    <div class="modal-overlay" id="diagnosisModal" role="dialog" aria-modal="true"
+        aria-labelledby="diagnosisModalTitle">
+        <div class="modal modal-lg">
+            <div class="modal-header">
+                <h3 id="diagnosisModalTitle">🩺 Add Diagnosis</h3>
+                <button class="modal-close" id="closeDiagnosisModal" aria-label="Close">✕</button>
+            </div>
+            <div id="diagnosisPatientInfo"
+                style="padding:1rem;background:var(--bg-2);border-radius:var(--radius);margin-bottom:1.25rem;font-size:0.875rem;">
+            </div>
+            <form id="diagnosisForm">
+                <input type="hidden" id="diagnosisToken" />
+                <div class="form-group">
+                    <label class="form-label" for="diagnosisText">Diagnosis <span class="required">*</span></label>
+                    <textarea class="form-control" id="diagnosisText" rows="3" placeholder="Enter clinical diagnosis..."
+                        required></textarea>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="treatmentText">Treatment Plan</label>
+                    <textarea class="form-control" id="treatmentText" rows="3"
+                        placeholder="Medications, procedures, follow-up plan..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="doctorNotes">Doctor's Notes</label>
+                    <textarea class="form-control" id="doctorNotes" rows="2"
+                        placeholder="Additional observations..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="followUpDate">Follow-up Date</label>
+                    <input type="date" class="form-control" id="followUpDate" />
+                </div>
+                <div style="display:flex;gap:1rem;flex-wrap:wrap;">
+                    <button type="submit" class="btn btn-primary" style="flex:1;">💾 Save Diagnosis</button>
+                    <button type="button" class="btn btn-secondary" id="markCompletedBtn">✅ Save &amp; Mark
+                        Treated</button>
+                    <button type="button" class="btn btn-outline" id="cancelDiagnosis">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Firebase SDKs -->
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.2/dist/chart.umd.min.js"></script>
+    <script src="js/firebase-config.js"></script>
+    <script src="js/hospital.js"></script>
+</body>
+
+</html>
